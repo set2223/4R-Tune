@@ -1,5 +1,7 @@
 # 4R-Tune
 
+**English** | [Русский](README.ru.md)
+
 A background audio player sysmodule and GPU-accelerated overlay for Nintendo Switch (v2.4.5-4R). Play MP3, FLAC, and WAV tracks while gaming, with real-time DSEE audio enhancement, album artwork, and full playlist management.
 
 ![4R-Tune main screen](screenshots/EN.jpg)
