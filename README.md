@@ -76,7 +76,7 @@ For the complete overlay suite, run without `--core` and set `HOST_FONT_FILE` an
 
 ## Credits and licensing
 
-- Based on [HookedBehemoth's sys-tune](https://github.com/HookedBehemoth/sys-tune).
+- The starting point is [HookedBehemoth's sys-tune](https://github.com/HookedBehemoth/sys-tune).
 - DSEE processing kernel is based on [x1aoqv/DSEE_HX_RE](https://github.com/x1aoqv/DSEE_HX_RE).
 - See [NOTICE.md](NOTICE.md) for full third-party attribution, license notices, and upstream revisions.
 
