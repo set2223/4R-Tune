@@ -19,14 +19,7 @@ A background audio player sysmodule and GPU-accelerated overlay for Nintendo Swi
 
 Tested on **HOS 23.5.0** with **4IFIR 2.7** and its bundled `nx-ovlloader+` (`v1.0.7-cbd5771`). Broader HOS version compatibility is expected, though stability is only guaranteed on **4IFIR 2.7+** compatible setups.
 
-Download the latest SD release package from [Releases](../../releases), copy its contents to the root of the SD card, and restart the console. For a manual installation, copy or create these files:
-
-| File | Destination on the SD card |
-| --- | --- |
-| `sys-tune.nsp` | `atmosphere/contents/4200000000000000/exefs.nsp` |
-| Empty `boot2.flag` | `atmosphere/contents/4200000000000000/flags/boot2.flag` |
-| `sys-tune/toolbox.json` | `atmosphere/contents/4200000000000000/toolbox.json` |
-| `sys-tune-overlay.ovl` | `switch/.overlays/sys-tune-overlay.ovl` |
+Download the latest SD release package from [Releases](../../releases), copy its contents to the root of the SD card, and restart the console.
 
 ## Controls
 
