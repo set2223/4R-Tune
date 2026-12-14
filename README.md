@@ -9,16 +9,11 @@ A background audio player sysmodule and GPU-accelerated overlay for Nintendo Swi
 * **Background audio playback** — supports MP3, FLAC, and WAV with optional DSEE processing and volume compensation.
 * **GPU-accelerated overlay** — smooth interface with playback and volume controls, queue drawer, file browser, saved playlists, and a *Frequently Played* list.
 * **Album artwork & collages** — reads embedded JPEG/PNG covers from MP3 and FLAC files (with folder fallback like `cover.jpg`), generates automatic 2×2 playlist collages, and caches covers in `.4rt` format for fast loading.
-* **Customizable themes** — includes **Latitude** (rounded translucent dark panel `#171e2a`) and **Sony Player** (track artwork background), both supporting window borders and UI gradients.
-* **Touch & hotkey controls** — supports touchscreen taps/sliders in handheld mode and configurable background button shortcuts.
+* **Customizable themes** — includes **Latitude** (rounded liquid glass translucent dark panel) and **Sony Player** (track artwork background), both supporting window borders and UI gradients.
+* **Touch & hotkey controls** — supports touchscreen taps/sliders in handheld mode and background button shortcuts.
 * **Automatic localization** — follows the HOS system language (Russian for Russian HOS, English for all other languages).
 
 > **Tip (manual language override):** To force a specific language at startup, set `language=en`, `language=ru`, or `language=auto` under `[appearance]` in `/config/sys-tune/ui.ini`. Saving appearance settings in the overlay may reset a manual override.
-
-
-The overlay follows the HOS system language. It uses Russian for Russian HOS and English for other languages. To override this at startup, set `language=en` or `language=ru` under `[appearance]` in `/config/sys-tune/ui.ini` on the SD card. Use `language=auto` to follow HOS. Saving appearance settings may remove the manual override.
-
-The overlay reads embedded JPEG and PNG covers from MP3 and FLAC tracks. It prefers a front cover and uses a folder image such as `cover.jpg` if no embedded image can be decoded. The same images supply the player background and automatic 2×2 playlist collages. Compressed images up to 8 MiB are read as a stream. Large progressive JPEGs use the initial DC scans for a reduced-detail preview. In the overlay, the bounded on-card `.4rt` cache accelerates repeat cover loads.
 
 ## Build
 
@@ -34,8 +29,6 @@ make -j4 overlay
 ```
 
 The module is built at `sys-tune/sys-tune.nsp` and the overlay at `out/overlay/sys-tune-overlay.ovl`. The module target builds nxExt automatically. Set `OVERLAY_OUT` to an absolute path to put the overlay and its intermediate files elsewhere.
-
-Latitude uses a rounded, translucent dark panel (`#171e2a`). Sony Player uses the track artwork as its background. Both themes support the window border, UI gradients and artwork cache.
 
 ## Host tests
 
@@ -67,6 +60,11 @@ The release targets HOS 23.5.0, 4IFIR 2.7 and its bundled nx-ovlloader+ v1.0.7-c
 - Select tracks in the file browser to add them. The on-screen footer lists the available playlist, queue and folder shortcuts for each view. In handheld mode you can tap controls and drag the progress or volume slider.
 
 Background shortcuts are configured in **Settings → Hotkeys**. Hold **+** and use the D-pad for track and playback modes, or hold **−** and use the D-pad for music and game volume. Hold **+ and −** together to toggle pause. Background shortcuts are suspended during sleep and while a compatible overlay session is active.
+
+## Technical notes
+
+- **Sysmodule IPC:** exposes the `tune` port (API 4, extensions 60–71), coordinates sleep with AudioOut, and owns writes to the shared playback configuration.
+- **Cover streaming:** compressed images up to 8 MiB are read as a stream; large progressive JPEGs use initial DC scans for a reduced-detail preview.
 
 ## Credits and licensing
 
