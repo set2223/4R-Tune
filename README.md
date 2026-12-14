@@ -4,6 +4,8 @@ This source snapshot contains the **2.4.5-4R** sysmodule and GPU overlay. The sy
 
 4R-Tune plays MP3, FLAC and WAV files in the background on Nintendo Switch. Its GPU overlay provides playback and volume controls, queue navigation, a file browser, saved playlists and a Frequently Played list. The background module also provides DSEE processing and optional volume compensation.
 
+![4R-Tune main screen](screenshots/EN.jpg)
+
 The overlay follows the HOS system language. It uses Russian for Russian HOS and English for other languages. To override this at startup, set `language=en` or `language=ru` under `[appearance]` in `/config/sys-tune/ui.ini` on the SD card. Use `language=auto` to follow HOS. Saving appearance settings may remove the manual override.
 
 The overlay reads embedded JPEG and PNG covers from MP3 and FLAC tracks. It prefers a front cover and uses a folder image such as `cover.jpg` if no embedded image can be decoded. The same images supply the player background and automatic 2×2 playlist collages. Compressed images up to 8 MiB are read as a stream. Large progressive JPEGs use the initial DC scans for a reduced-detail preview. In the overlay, the bounded on-card `.4rt` cache accelerates repeat cover loads.
