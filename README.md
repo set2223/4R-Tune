@@ -17,7 +17,9 @@ A background audio player sysmodule and GPU-accelerated overlay for Nintendo Swi
 
 ## Install
 
-The release targets HOS 23.5.0, 4IFIR 2.7 and its bundled nx-ovlloader+ v1.0.7-cbd5771. Download the latest SD release package from [Releases](../../releases), copy its contents to the root of the SD card, and restart the console. For a manual installation, copy or create these files:
+Tested on **HOS 23.5.0** with **4IFIR 2.7** and its bundled `nx-ovlloader+` (`v1.0.7-cbd5771`). Broader HOS version compatibility is expected, though stability is only guaranteed on **4IFIR 2.7+** compatible setups.
+
+Download the latest SD release package from [Releases](../../releases), copy its contents to the root of the SD card, and restart the console. For a manual installation, copy or create these files:
 
 | File | Destination on the SD card |
 | --- | --- |
