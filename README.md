@@ -11,7 +11,7 @@ A background audio player sysmodule and GPU-accelerated overlay for Nintendo Swi
 * **Background audio playback** — supports MP3, FLAC, and WAV with optional DSEE processing and Gain compensation.
 * **GPU-accelerated overlay** — smooth interface with playback and volume controls, queue drawer, file browser, saved playlists, and a *Frequently Played* list.
 * **Album artwork & collages** — reads embedded JPEG/PNG covers from MP3 and FLAC files (with folder fallback like `cover.jpg`), generates automatic 2×2 playlist collages, and caches covers in `.4rt` format for fast loading.
-* **Customizable themes** — includes **Latitude** (the customizable glass UI system in the 4IFIR) and **Sony Player** (track artwork background — intended for other packs where Latitude compatibility is untested). Both themes support window borders and UI gradients.
+* **Customizable themes** — includes **Latitude** (the customizable glass UI system in the 4IFIR) and **Sony Player** (track artwork background — an option for other packs where Latitude hasn't been tested, assuming the module even launches outside of 4R in the first place). Both themes support window borders and UI gradients.
 * **Touch & hotkey controls** — supports touchscreen taps/sliders in handheld mode and background button shortcuts.
 * **Automatic localization** — follows the HOS system language (Russian for Russian HOS, English for all other languages).
 
