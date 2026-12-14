@@ -6,7 +6,7 @@ A background audio player sysmodule and GPU-accelerated overlay for Nintendo Swi
 
 ## Features
 
-* **Background audio playback** — supports MP3, FLAC, and WAV with optional DSEE processing and volume compensation.
+* **Background audio playback** — supports MP3, FLAC, and WAV with optional DSEE processing and Gain compensation.
 * **GPU-accelerated overlay** — smooth interface with playback and volume controls, queue drawer, file browser, saved playlists, and a *Frequently Played* list.
 * **Album artwork & collages** — reads embedded JPEG/PNG covers from MP3 and FLAC files (with folder fallback like `cover.jpg`), generates automatic 2×2 playlist collages, and caches covers in `.4rt` format for fast loading.
 * **Customizable themes** — includes **Latitude** (rounded liquid glass translucent dark panel) and **Sony Player** (track artwork background), both supporting window borders and UI gradients.
