@@ -1,10 +1,20 @@
 # 4R-Tune
 
-This source snapshot contains the **2.4.5-4R** sysmodule and GPU overlay. The sysmodule exposes the `tune` port (API 4, extensions 60–71). It coordinates sleep with AudioOut and owns writes to the shared playback configuration.
-
-4R-Tune plays MP3, FLAC and WAV files in the background on Nintendo Switch. Its GPU overlay provides playback and volume controls, queue navigation, a file browser, saved playlists and a Frequently Played list. The background module also provides DSEE processing and optional volume compensation.
+A background audio player sysmodule and GPU-accelerated overlay for Nintendo Switch (v2.4.5-4R). Play MP3, FLAC, and WAV tracks while gaming, with real-time DSEE audio enhancement, album artwork, and full playlist management.
 
 ![4R-Tune main screen](screenshots/EN.jpg)
+
+## Features
+
+* **Background audio playback** — supports MP3, FLAC, and WAV with optional DSEE processing and volume compensation.
+* **GPU-accelerated overlay** — smooth interface with playback and volume controls, queue drawer, file browser, saved playlists, and a *Frequently Played* list.
+* **Album artwork & collages** — reads embedded JPEG/PNG covers from MP3 and FLAC files (with folder fallback like `cover.jpg`), generates automatic 2×2 playlist collages, and caches covers in `.4rt` format for fast loading.
+* **Customizable themes** — includes **Latitude** (rounded translucent dark panel `#171e2a`) and **Sony Player** (track artwork background), both supporting window borders and UI gradients.
+* **Touch & hotkey controls** — supports touchscreen taps/sliders in handheld mode and configurable background button shortcuts.
+* **Automatic localization** — follows the HOS system language (Russian for Russian HOS, English for all other languages).
+
+> **Tip (manual language override):** To force a specific language at startup, set `language=en`, `language=ru`, or `language=auto` under `[appearance]` in `/config/sys-tune/ui.ini`. Saving appearance settings in the overlay may reset a manual override.
+
 
 The overlay follows the HOS system language. It uses Russian for Russian HOS and English for other languages. To override this at startup, set `language=en` or `language=ru` under `[appearance]` in `/config/sys-tune/ui.ini` on the SD card. Use `language=auto` to follow HOS. Saving appearance settings may remove the manual override.
 
