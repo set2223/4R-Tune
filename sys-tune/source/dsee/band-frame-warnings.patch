@@ -1,0 +1,27 @@
+--- band_frame.c
++++ band_frame.c
+@@ -20,7 +20,9 @@
+     int ch;
+     int path = (int)*(uint32_t *)(ctx + DSX_OFF_PATH_MODE);
+     uint32_t cbase = f76_cbase();
++#ifdef _OPENMP
+     int omp_ch = nslots > 2;
++#endif
+ 
+     *(uint32_t *)(ctx + F76_OFF_LEVEL_MIRROR) =
+         *(uint32_t *)(mem + DSX_OFF_LEVEL);
+@@ -74,12 +76,8 @@
+                 uint32_t b0 = cbase + F76_OFF_ENV_BUF0;
+                 uint32_t b1 =
+                     (nslots == 1) ? b0 : (cbase + F76_OFF_ENV_BUF1);
+-                uint32_t src_offs[2], dst_offs[2];
+-                int i;
+-                for (i = 0; i < nslots && i < 2; i++) {
+-                    src_offs[i] = (i == 0) ? b0 : b1;
+-                    dst_offs[i] = (i == 0) ? b0 : b1;
+-                }
++                const uint32_t src_offs[2] = {b0, b1};
++                const uint32_t dst_offs[2] = {b0, b1};
+                 dsx_envelope_ms(
+                     mem, nslots, n_in_ch, cbase + F76_OFF_ENV_COEF,
+                     cbase + F76_OFF_ENV_STATE,
