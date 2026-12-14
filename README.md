@@ -35,6 +35,14 @@ The release targets HOS 23.5.0, 4IFIR 2.7 and its bundled nx-ovlloader+ v1.0.7-c
 
 Background shortcuts are configured in **Settings → Hotkeys**. Hold **+** and use the D-pad for track and playback modes, or hold **−** and use the D-pad for music and game volume. Hold **+ and −** together to toggle pause. Background shortcuts are suspended during sleep and while a compatible overlay session is active.
 
+## DSEE HX
+
+* **Automatic activation:** DSEE only engages when a track's quality is below **48 kHz / 24-bit**. Higher-resolution files automatically bypass processing (`Bypass (Hi-Res)`).
+* **Processing modes (`Light` / `Optimal`):**
+  * **Optimal** runs the full compression-restoration algorithm. It has no noticeable impact on performance during real-world usage; measurable overhead only appears if the CPU clock is lowered to **510 MHz** (the lowest available frequency).
+  * **Light** slightly simplifies the restoration algorithm, completely eliminating any performance impact even at minimal CPU clocks.
+* **Gain compensation:** Because DSEE processing inherently lowers output volume slightly, enabling **Gain compensation** restores the output level.
+
 ## Build
 
 Install Git and devkitPro with devkitA64, libnx, switch-tools, deko3d, uam, switch-libjpeg-turbo, switch-libpng and switch-zlib. Run from the repository root in the devkitPro shell.
